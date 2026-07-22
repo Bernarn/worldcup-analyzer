@@ -9,12 +9,7 @@ public class ParallelAnalyzer {
 
     static final int HEIGHT_THRESHOLD_CM = 190;
     static final int WEIGHT_THRESHOLD_KG = 80;
-    static final int WORKLOAD_ITERATIONS = 4000; // same synthetic workload as SequentialAnalyzer
-
-    static final String CYAN = "\u001B[36m";
-    static final String YELLOW = "\u001B[33m";
-    static final String PURPLE = "\u001B[35m";
-    static final String RESET = "\u001B[0m";
+    static final int WORKLOAD_ITERATIONS = 4000;
 
     public static void main(String[] args) throws Exception {
         String csvPath = args.length > 0 ? args[0] : "fifa_world_cup_2026_player_performance.csv";
@@ -84,12 +79,12 @@ public class ParallelAnalyzer {
             byId.put(r.playerId, r);
         }
 
-        printPlayers(CYAN, "Height >= " + HEIGHT_THRESHOLD_CM + "cm", tall, byId);
-        printPlayers(YELLOW, "Weight >= " + WEIGHT_THRESHOLD_KG + "kg", heavy, byId);
-        printPlayers(PURPLE, "Left-footed Midfielders", leftyMid, byId);
+        printPlayers("Height >= " + HEIGHT_THRESHOLD_CM + "cm", tall, byId);
+        printPlayers("Weight >= " + WEIGHT_THRESHOLD_KG + "kg", heavy, byId);
+        printPlayers("Left-footed Midfielders", leftyMid, byId);
 
 
-        System.out.println("==========================================");
+        System.out.println("================");
         System.out.println("PARALLEL EXECUTION SUMMARY (data decomposition)");
         System.out.println("===============================");
         System.out.println("Threads used                : " + numThreads);
@@ -99,12 +94,12 @@ public class ParallelAnalyzer {
         System.out.printf("Parallel execution time      : %.2f ms%n", millis);
     }
 
-    private static void printPlayers(String color, String label, Set<String> ids, Map<String, PlayerRecord> byId) {
-        System.out.println(color + label + " (" + ids.size() + " players)" + RESET);
+    private static void printPlayers(String label, Set<String> ids, Map<String, PlayerRecord> byId) {
+        System.out.println(label + " (" + ids.size() + " players)");
         for (String id : ids) {
             PlayerRecord r = byId.get(id);
             if (r != null) {
-                System.out.println(color + "  * " + r.playerName + " | " + r.team + RESET);
+                System.out.println("  * " + r.playerName + " | " + r.team);
             }
         }
         System.out.println();

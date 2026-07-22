@@ -5,7 +5,6 @@ import java.util.Set;
 
 /**
  * SEQUENTIAL PROGRAM
- * ------------------
  * Solves all three highlighting tasks in a single thread, one row at a time:
  *   a) Players with height >= 190cm
  *   b) Players with weight >= 80kg
@@ -18,21 +17,20 @@ public class SequentialAnalyzer {
     static final int HEIGHT_THRESHOLD_CM = 190;
     static final int WEIGHT_THRESHOLD_KG = 80;
 
-    // Synthetic per-row workload so the timing is realistic and comparable
-    // to the parallel version (represents per-record analytics work).
-    static final int WORKLOAD_ITERATIONS = 4000;
+   
+    static final int WORKLOAD_ITERATIONS = 20;
 
     public static void main(String[] args) throws Exception {
         String csvPath = args.length > 0 ? args[0] : "fifa_world_cup_2026_player_performance.csv";
         List<PlayerRecord> records = CsvLoader.load(csvPath);
         System.out.println("Loaded " + records.size() + " rows.\n");
 
-        long start = System.nanoTime(); // ---- timing starts ----
+        long start = System.nanoTime();
 
         Set<String> tall = new LinkedHashSet<>();
         Set<String> heavy = new LinkedHashSet<>();
         Set<String> leftyMid = new LinkedHashSet<>();
-        double workloadSum = 0.0; // prevents JIT from optimizing away the synthetic work
+        double workloadSum = 0.0; 
 
         for (PlayerRecord r : records) {
             // synthetic per-row analytics workload

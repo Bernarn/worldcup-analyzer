@@ -30,6 +30,7 @@ public class SequentialAnalyzer {
         Set<String> tall = new LinkedHashSet<>();
         Set<String> heavy = new LinkedHashSet<>();
         Set<String> leftyMid = new LinkedHashSet<>();
+        // Keep a lightweight workload accumulator for the timing loop.
         double workloadSum = 0.0; 
 
         for (PlayerRecord r : records) {

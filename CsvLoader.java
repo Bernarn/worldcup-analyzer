@@ -10,6 +10,7 @@ import java.util.List;
 public class CsvLoader {
 
     public static List<PlayerRecord> load(String csvPath) throws IOException {
+        // Load the CSV records into memory for the analysis programs.
         List<PlayerRecord> records = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(csvPath))) {
             String line = br.readLine(); // skip header row

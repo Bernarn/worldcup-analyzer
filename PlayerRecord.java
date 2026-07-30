@@ -2,6 +2,7 @@
  * Simple data holder for one player-match row from the CSV.
  * Shared by all the question programs (a, b, c, d, e).
  */
+// Simple data holder used by the analysis programs.
 public class PlayerRecord {
     String playerId;
     String playerName;

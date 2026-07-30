@@ -17,10 +17,11 @@ public class MIMDAnalyzer {
 
     static final int HEIGHT_THRESHOLD_CM = 190;
     static final int WEIGHT_THRESHOLD_KG = 80;
+    static final String DEFAULT_CSV_PATH = "fifa_world_cup_2026_player_performance.csv";
     static final int WORKLOAD_ITERATIONS = 20;
 
     public static void main(String[] args) throws Exception {
-        String csvPath = args.length > 0 ? args[0] : "fifa_world_cup_2026_player_performance.csv";
+        String csvPath = args.length > 0 ? args[0] : DEFAULT_CSV_PATH;
         List<PlayerRecord> records = CsvLoader.load(csvPath);
         System.out.println("Loaded " + records.size() + " rows.\n");
 
